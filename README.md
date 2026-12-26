@@ -1,4 +1,4 @@
-# 囚庭演定 Wiki
+# 囚庭演定 Wiki 百科移植githubrepo端口
 
 《魔法少女的悖演重构》Minecraft 地图中「囚庭演定」玩法的资料站。
 
