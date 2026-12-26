@@ -3,5 +3,126 @@
   "branch": "main",
   "baseUrl": "https://komiha0802.github.io/monosaba-wiki/skins/",
   "workerUrl": "https://quickskin-upload.lu22484040.workers.dev",
-  "skins": []
+  "skins": [
+    {
+      "name": "櫻羽艾瑪",
+      "file": "emma.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "櫻羽艾瑪_浴衣",
+      "file": "emma_yukata.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "二階堂希羅",
+      "file": "hiro.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "二階堂希羅_就寢",
+      "file": "hiro_sleep.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "二階堂希羅_浴衣",
+      "file": "hiro_yukata.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "夏目安安",
+      "file": "anan.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "城崎諾亞",
+      "file": "noah.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "蓮見蕾雅",
+      "file": "leia.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "佐伯米莉亞",
+      "file": "miria.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "寶生瑪格",
+      "file": "margo.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "黑部奈葉香",
+      "file": "nanoka.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "紫藤亞里沙",
+      "file": "alisa.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "紫藤亞里沙_口罩",
+      "file": "alisa_mask.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "橘雪莉_鳥頭上",
+      "file": "sherry_bird_top.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "橘雪莉_鳥頭旁",
+      "file": "sherry_bird_side.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "橘雪莉_浴衣",
+      "file": "sherry_yukata.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "遠野漢娜",
+      "file": "hanna.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "遠野漢娜_浴衣",
+      "file": "hanna_yukata.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "澤渡可可",
+      "file": "coco.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    },
+    {
+      "name": "冰上梅露露",
+      "file": "meruru.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:37:22.372907Z"
+    }
+  ]
 }
