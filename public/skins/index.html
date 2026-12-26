@@ -347,7 +347,7 @@
 
     <section id="uploadPanel" class="panel hidden" aria-label="上傳 Skin">
       <div class="panel-title">
-        <span>直接上傳至 GitHub（需填入 Repo Write Token）</span>
+        <span id="uploadPanelTitle">上傳 Skin 至存放庫</span>
         <button id="closeUploadBtn" class="btn btn-sm" type="button">收合</button>
       </div>
 
@@ -363,9 +363,9 @@
             <option value="classic">classic（Steve 粗手臂）</option>
           </select>
         </label>
-        <label class="field">
-          <span>GitHub Fine-grained Token（僅存於本機瀏覽器）</span>
-          <input id="tokenInput" type="password" placeholder="github_pat_...（需 Contents: Read and write）" />
+        <label id="authField" class="field">
+          <span id="authFieldLabel">上傳暗號（若服主未設定則留空）</span>
+          <input id="tokenInput" type="password" placeholder="輸入上傳暗號或管理員 Token" />
         </label>
       </div>
 
@@ -378,8 +378,8 @@
       </div>
 
       <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        <button id="uploadSubmitBtn" class="btn btn-primary" type="button">確認上傳到 GitHub</button>
-        <button id="clearTokenBtn" class="btn btn-sm" type="button">清除已記憶的 Token</button>
+        <button id="uploadSubmitBtn" class="btn btn-primary" type="button">確認上傳</button>
+        <button id="clearTokenBtn" class="btn btn-sm" type="button">清除已記憶的驗證欄位</button>
         <span class="hint" style="margin:0;">也可直接把 PNG 拖進 GitHub 的 <code class="inline">public/skins/</code> 資料夾，Actions 會自動掃描更新清單。</span>
       </div>
       <div id="uploadStatus" class="status"></div>
@@ -402,7 +402,7 @@
     const FALLBACK_REPO = "komiha0802/monosaba-wiki";
     const FALLBACK_BRANCH = "main";
 
-    let catalog = { repo: FALLBACK_REPO, branch: FALLBACK_BRANCH, baseUrl: "", skins: [] };
+    let catalog = { repo: FALLBACK_REPO, branch: FALLBACK_BRANCH, baseUrl: "", workerUrl: "", skins: [] };
     let selectedFile = null;
     let selectedFileBytes = null;
     let toastTimer = null;
@@ -565,6 +565,19 @@
       }
     }
 
+    function updateAuthUI() {
+      const workerUrl = (catalog.workerUrl || "").trim();
+      if (workerUrl) {
+        el("uploadPanelTitle").textContent = "公開上傳 Skin（免填 GitHub Token）";
+        el("authFieldLabel").textContent = "上傳暗號（若服主未設定則留空）";
+        el("tokenInput").placeholder = "選填：伺服器上傳暗號";
+      } else {
+        el("uploadPanelTitle").textContent = "直接上傳至 GitHub（填入 Worker 網址後可開放所有人上傳）";
+        el("authFieldLabel").textContent = "GitHub Fine-grained Token（僅存於本機瀏覽器）";
+        el("tokenInput").placeholder = "github_pat_...（需 Contents: Read and write）";
+      }
+    }
+
     async function loadCatalog() {
       try {
         const res = await fetch("./skins.json?t=" + Date.now(), { cache: "no-store" });
@@ -573,6 +586,7 @@
       } catch (err) {
         el("countLabel").textContent = "讀取 skins.json 失敗：" + err.message;
       }
+      updateAuthUI();
       renderGrid();
     }
 
@@ -611,15 +625,59 @@
     async function handleUpload() {
       const name = el("skinNameInput").value.trim();
       const variant = el("skinVariantSelect").value;
-      const token = el("tokenInput").value.trim();
+      const secret = el("tokenInput").value.trim();
+      const workerUrl = (catalog.workerUrl || "").trim();
 
       if (!name) return setStatus("請輸入 Skin 名稱。", "err");
       if (!/^[\u4e00-\u9fa5a-zA-Z0-9_-]{1,32}$/.test(name)) {
         return setStatus("名稱僅支援中英文、數字、底線與連字號（1~32 字）。", "err");
       }
-      if (!token) return setStatus("請填入有 Contents Write 權限的 GitHub Token。", "err");
       if (!selectedFileBytes) return setStatus("請先選擇有效的 Skin PNG 檔案。", "err");
 
+      // Mode 1: Public Cloudflare Worker upload (no GitHub Token needed!)
+      if (workerUrl) {
+        if (secret) localStorage.setItem(TOKEN_STORAGE_KEY, secret);
+        const btn = el("uploadSubmitBtn");
+        btn.disabled = true;
+        setStatus("正在透過上傳服務傳送到 GitHub...", "warn");
+        try {
+          const res = await fetch(workerUrl, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              ...(secret ? { "X-Upload-Password": secret } : {}),
+            },
+            body: JSON.stringify({
+              name,
+              variant,
+              imageBase64: arrayBufferToBase64(selectedFileBytes),
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || "上傳失敗 HTTP " + res.status);
+          }
+          const cmd = `/skin save url ${data.name} ${data.url} ${data.variant}`;
+          const list = Array.isArray(catalog.skins) ? catalog.skins : [];
+          const entry = { name: data.name, file: data.file, variant: data.variant, uploadedAt: new Date().toISOString() };
+          const idx = list.findIndex((s) => s.name === entry.name || s.file === entry.file);
+          if (idx >= 0) list[idx] = entry;
+          else list.unshift(entry);
+          catalog.skins = list;
+          renderGrid();
+          setStatus(`上傳成功！約 30~60 秒部署完成後即可使用：${cmd}`, "ok");
+          showToast("上傳成功");
+        } catch (err) {
+          setStatus("上傳失敗：" + err.message, "err");
+        } finally {
+          btn.disabled = false;
+        }
+        return;
+      }
+
+      // Mode 2: Fallback direct GitHub API with admin token
+      const token = secret;
+      if (!token) return setStatus("尚未設定 workerUrl，請填入有 Contents Write 權限的 GitHub Token。", "err");
       localStorage.setItem(TOKEN_STORAGE_KEY, token);
 
       const fileName = safeFileName(name);
