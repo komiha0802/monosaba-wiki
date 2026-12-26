@@ -5,6 +5,12 @@
   "workerUrl": "https://quickskin-upload.lu22484040.workers.dev",
   "skins": [
     {
+      "name": "GUGUGAGA",
+      "file": "GUGUGAGA.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-26T16:42:50.620Z"
+    },
+    {
       "name": "櫻羽艾瑪",
       "file": "emma.png",
       "variant": "slim",
