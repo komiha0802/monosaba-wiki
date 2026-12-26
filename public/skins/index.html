@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickSkin 皮膚存放庫 · 囚庭演定</title>
+  <style>
+    :root {
+      --bg: #0f0e13;
+      --surface: #18161f;
+      --surface-2: #211e2a;
+      --border: #322d3f;
+      --text: #f3eff7;
+      --muted: #9e95ae;
+      --accent: #e06c88;
+      --accent-hover: #ec7e99;
+      --ok: #5bc995;
+      --warn: #e5b869;
+      --err: #ee7272;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(224, 108, 136, 0.12), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    a.btn, button.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    a.btn:hover, button.btn:hover {
+      background: #2b2736;
+      border-color: #463f57;
+    }
+
+    .btn-primary {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #160d12 !important;
+      font-weight: 600 !important;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover) !important;
+      border-color: var(--accent-hover) !important;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .panel-title {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hidden { display: none !important; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    input[type="text"], input[type="password"], select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus, input[type="password"]:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="file"] {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .upload-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .upload-preview-row canvas {
+      image-rendering: pixelated;
+      background: repeating-conic-gradient(#1f1c28 0% 25%, #16141d 0% 50%) 50% / 12px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .status {
+      font-size: 0.875rem;
+      margin-top: 10px;
+      min-height: 1.3em;
+    }
+
+    .status.ok { color: var(--ok); }
+    .status.warn { color: var(--warn); }
+    .status.err { color: var(--err); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      max-width: 280px;
+      width: 100%;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 132px;
+      border-radius: 8px;
+      background: repeating-conic-gradient(#1e1b26 0% 25%, #15131b 0% 50%) 50% / 14px 14px;
+      border: 1px solid var(--border);
+      padding: 8px;
+    }
+
+    .card-preview canvas {
+      image-rendering: pixelated;
+      max-height: 112px;
+      width: auto;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .card-file {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    code.inline {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.82em;
+      color: #f4d8df;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #252130;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>QuickSkin 皮膚存放庫</h1>
+        <p>上傳角色 Skin PNG，一鍵複製伺服器 <code class="inline">/skin save url</code> 指令。</p>
+      </div>
+      <div class="header-actions">
+        <button id="toggleUploadBtn" class="btn btn-primary" type="button">上傳 Skin</button>
+        <a class="btn" href="../">返回 Wiki</a>
+      </div>
+    </header>
+
+    <section id="uploadPanel" class="panel hidden" aria-label="上傳 Skin">
+      <div class="panel-title">
+        <span>直接上傳至 GitHub（需填入 Repo Write Token）</span>
+        <button id="closeUploadBtn" class="btn btn-sm" type="button">收合</button>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Skin 名稱（支援中文、英數、_、-）</span>
+          <input id="skinNameInput" type="text" placeholder="例如：希羅 或 hiro" maxlength="32" />
+        </label>
+        <label class="field">
+          <span>手臂模型</span>
+          <select id="skinVariantSelect">
+            <option value="slim">slim（Alex 細手臂）</option>
+            <option value="classic">classic（Steve 粗手臂）</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>GitHub Fine-grained Token（僅存於本機瀏覽器）</span>
+          <input id="tokenInput" type="password" placeholder="github_pat_...（需 Contents: Read and write）" />
+        </label>
+      </div>
+
+      <div class="upload-preview-row">
+        <div>
+          <input id="fileInput" type="file" accept="image/png,.png" />
+          <div id="fileInfo" class="hint">請選擇標準 64×64 或 64×32 的 Minecraft Skin PNG 檔案。</div>
+        </div>
+        <canvas id="uploadPreviewCanvas" width="64" height="128" class="hidden"></canvas>
+      </div>
+
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <button id="uploadSubmitBtn" class="btn btn-primary" type="button">確認上傳到 GitHub</button>
+        <button id="clearTokenBtn" class="btn btn-sm" type="button">清除已記憶的 Token</button>
+        <span class="hint" style="margin:0;">也可直接把 PNG 拖進 GitHub 的 <code class="inline">public/skins/</code> 資料夾，Actions 會自動掃描更新清單。</span>
+      </div>
+      <div id="uploadStatus" class="status"></div>
+    </section>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="搜尋 Skin 名稱或檔名..." />
+      </div>
+      <div id="countLabel" class="hint" style="margin:0;">載入清單中...</div>
+    </div>
+
+    <main id="skinGrid" class="grid"></main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const TOKEN_STORAGE_KEY = "quickskin_github_token";
+    const FALLBACK_REPO = "komiha0802/monosaba-wiki";
+    const FALLBACK_BRANCH = "main";
+
+    let catalog = { repo: FALLBACK_REPO, branch: FALLBACK_BRANCH, baseUrl: "", skins: [] };
+    let selectedFile = null;
+    let selectedFileBytes = null;
+    let toastTimer = null;
+
+    const el = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = el("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function setStatus(msg, cls = "") {
+      const s = el("uploadStatus");
+      s.textContent = msg;
+      s.className = "status" + (cls ? " " + cls : "");
+    }
+
+    function getBaseUrl() {
+      if (catalog.baseUrl) {
+        return catalog.baseUrl.endsWith("/") ? catalog.baseUrl : catalog.baseUrl + "/";
+      }
+      return new URL("./", window.location.href).href;
+    }
+
+    function drawSkinFront(canvas, img, variant) {
+      const ctx = canvas.getContext("2d");
+      const scale = 4;
+      canvas.width = 16 * scale;
+      canvas.height = 32 * scale;
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const is64 = img.height >= 64;
+      const armW = variant === "slim" ? 3 : 4;
+      const blit = (sx, sy, sw, sh, dx, dy, dw = sw, dh = sh) => {
+        ctx.drawImage(img, sx, sy, sw, sh, dx * scale, dy * scale, dw * scale, dh * scale);
+      };
+
+      // Head + Hat
+      blit(8, 8, 8, 8, 4, 0);
+      blit(40, 8, 8, 8, 4, 0);
+      // Body + Jacket
+      blit(20, 20, 8, 12, 4, 8);
+      if (is64) blit(20, 36, 8, 12, 4, 8);
+      // Right Arm + Sleeve
+      blit(44, 20, armW, 12, 4 - armW, 8);
+      if (is64) blit(44, 36, armW, 12, 4 - armW, 8);
+      // Left Arm + Sleeve
+      if (is64) {
+        blit(36, 52, armW, 12, 12, 8);
+        blit(52, 52, armW, 12, 12, 8);
+      } else {
+        blit(44, 20, armW, 12, 12, 8);
+      }
+      // Right Leg + Pants
+      blit(4, 20, 4, 12, 4, 20);
+      if (is64) blit(4, 36, 4, 12, 4, 20);
+      // Left Leg + Pants
+      if (is64) {
+        blit(20, 52, 4, 12, 8, 20);
+        blit(4, 52, 4, 12, 8, 20);
+      } else {
+        blit(4, 20, 4, 12, 8, 20);
+      }
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已複製" + label);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("已複製" + label);
+      }
+    }
+
+    function renderGrid() {
+      const query = el("searchInput").value.trim().toLowerCase();
+      const grid = el("skinGrid");
+      grid.innerHTML = "";
+
+      const list = (catalog.skins || []).filter((s) => {
+        if (!query) return true;
+        return (s.name || "").toLowerCase().includes(query) ||
+               (s.file || "").toLowerCase().includes(query);
+      });
+
+      el("countLabel").textContent = `共 ${list.length} 個 Skin`;
+
+      if (list.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.innerHTML = catalog.skins.length === 0
+          ? '目前還沒有任何 Skin。<br>點右上角「<strong>上傳 Skin</strong>」，或把 PNG 拖進 GitHub 的 <code class="inline">public/skins/</code> 資料夾吧！'
+          : "找不到符合關鍵字的 Skin。";
+        grid.appendChild(empty);
+        return;
+      }
+
+      const baseUrl = getBaseUrl();
+      for (const skin of list) {
+        const variant = skin.variant === "classic" ? "classic" : "slim";
+        const fileUrl = baseUrl + encodeURIComponent(skin.file).replace(/%2F/g, "/");
+        const cmd = `/skin save url ${skin.name} ${fileUrl} ${variant}`;
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const preview = document.createElement("div");
+        preview.className = "card-preview";
+        const canvas = document.createElement("canvas");
+        preview.appendChild(canvas);
+
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => drawSkinFront(canvas, img, variant);
+        img.src = "./" + skin.file + "?v=" + encodeURIComponent(skin.uploadedAt || "1");
+
+        const head = document.createElement("div");
+        head.className = "card-head";
+        const nameEl = document.createElement("div");
+        nameEl.className = "card-name";
+        nameEl.textContent = skin.name;
+        nameEl.title = skin.name;
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = variant;
+        head.append(nameEl, badge);
+
+        const fileEl = document.createElement("div");
+        fileEl.className = "card-file";
+        fileEl.textContent = skin.file;
+        fileEl.title = fileUrl;
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+        const copyCmdBtn = document.createElement("button");
+        copyCmdBtn.className = "btn btn-primary btn-sm";
+        copyCmdBtn.type = "button";
+        copyCmdBtn.textContent = "複製 /skin 指令";
+        copyCmdBtn.onclick = () => copyText(cmd, "指令");
+
+        const copyUrlBtn = document.createElement("button");
+        copyUrlBtn.className = "btn btn-sm";
+        copyUrlBtn.type = "button";
+        copyUrlBtn.textContent = "複製網址";
+        copyUrlBtn.onclick = () => copyText(fileUrl, "圖片網址");
+
+        actions.append(copyCmdBtn, copyUrlBtn);
+        card.append(preview, head, fileEl, actions);
+        grid.appendChild(card);
+      }
+    }
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch("./skins.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        catalog = await res.json();
+      } catch (err) {
+        el("countLabel").textContent = "讀取 skins.json 失敗：" + err.message;
+      }
+      renderGrid();
+    }
+
+    function arrayBufferToBase64(buf) {
+      const bytes = new Uint8Array(buf);
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    function utf8ToBase64(str) {
+      return arrayBufferToBase64(new TextEncoder().encode(str));
+    }
+
+    function safeFileName(name) {
+      const cleaned = name.trim().replace(/\s+/g, "_").replace(/[^\u4e00-\u9fa5a-zA-Z0-9_-]/g, "");
+      return (cleaned || "skin_" + Date.now()) + ".png";
+    }
+
+    async function ghFetch(path, token, options = {}) {
+      const res = await fetch(`https://api.github.com/repos/${catalog.repo}/contents/${path}`, {
+        ...options,
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json",
+          ...(options.headers || {}),
+        },
+      });
+      return res;
+    }
+
+    async function handleUpload() {
+      const name = el("skinNameInput").value.trim();
+      const variant = el("skinVariantSelect").value;
+      const token = el("tokenInput").value.trim();
+
+      if (!name) return setStatus("請輸入 Skin 名稱。", "err");
+      if (!/^[\u4e00-\u9fa5a-zA-Z0-9_-]{1,32}$/.test(name)) {
+        return setStatus("名稱僅支援中英文、數字、底線與連字號（1~32 字）。", "err");
+      }
+      if (!token) return setStatus("請填入有 Contents Write 權限的 GitHub Token。", "err");
+      if (!selectedFileBytes) return setStatus("請先選擇有效的 Skin PNG 檔案。", "err");
+
+      localStorage.setItem(TOKEN_STORAGE_KEY, token);
+
+      const fileName = safeFileName(name);
+      const repoFilePath = `public/skins/${fileName}`;
+      const repoJsonPath = "public/skins/skins.json";
+      const btn = el("uploadSubmitBtn");
+      btn.disabled = true;
+      setStatus("正在上傳 PNG 到 GitHub...", "warn");
+
+      try {
+        // 1. Check if PNG exists to include sha when overwriting
+        let fileSha = null;
+        const headRes = await ghFetch(repoFilePath + `?ref=${encodeURIComponent(catalog.branch)}`, token);
+        if (headRes.ok) {
+          const existing = await headRes.json();
+          fileSha = existing.sha;
+        }
+
+        const putPngRes = await ghFetch(repoFilePath, token, {
+          method: "PUT",
+          body: JSON.stringify({
+            message: `skin: upload ${fileName}`,
+            content: arrayBufferToBase64(selectedFileBytes),
+            branch: catalog.branch,
+            ...(fileSha ? { sha: fileSha } : {}),
+          }),
+        });
+        if (!putPngRes.ok) {
+          const err = await putPngRes.json().catch(() => ({}));
+          throw new Error(err.message || "PNG 上傳失敗 HTTP " + putPngRes.status);
+        }
+
+        // 2. Read latest skins.json from GitHub and update it
+        setStatus("正在更新 skins.json 清單...", "warn");
+        const jsonRes = await ghFetch(repoJsonPath + `?ref=${encodeURIComponent(catalog.branch)}`, token);
+        if (!jsonRes.ok) throw new Error("無法讀取 GitHub 上的 skins.json");
+        const jsonMeta = await jsonRes.json();
+        const latestJson = JSON.parse(
+          new TextDecoder().decode(Uint8Array.from(atob(jsonMeta.content.replace(/\n/g, "")), (c) => c.charCodeAt(0)))
+        );
+
+        const list = Array.isArray(latestJson.skins) ? latestJson.skins : [];
+        const entry = {
+          name,
+          file: fileName,
+          variant,
+          uploadedAt: new Date().toISOString(),
+        };
+        const idx = list.findIndex((s) => s.name === name || s.file === fileName);
+        if (idx >= 0) list[idx] = entry;
+        else list.unshift(entry);
+        latestJson.skins = list;
+
+        const putJsonRes = await ghFetch(repoJsonPath, token, {
+          method: "PUT",
+          body: JSON.stringify({
+            message: `skin: register ${name}`,
+            content: utf8ToBase64(JSON.stringify(latestJson, null, 2) + "\n"),
+            sha: jsonMeta.sha,
+            branch: catalog.branch,
+          }),
+        });
+        if (!putJsonRes.ok) {
+          const err = await putJsonRes.json().catch(() => ({}));
+          throw new Error(err.message || "skins.json 更新失敗 HTTP " + putJsonRes.status);
+        }
+
+        const directUrl = getBaseUrl() + encodeURIComponent(fileName).replace(/%2F/g, "/");
+        const cmd = `/skin save url ${name} ${directUrl} ${variant}`;
+        catalog = latestJson;
+        renderGrid();
+        setStatus(`上傳成功！GitHub Actions 部署完（約 30~60 秒）後就能用：${cmd}`, "ok");
+        showToast("已上傳到 GitHub");
+      } catch (err) {
+        setStatus("上傳失敗：" + err.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // UI bindings
+    el("toggleUploadBtn").onclick = () => el("uploadPanel").classList.toggle("hidden");
+    el("closeUploadBtn").onclick = () => el("uploadPanel").classList.add("hidden");
+    el("searchInput").oninput = renderGrid;
+    el("uploadSubmitBtn").onclick = handleUpload;
+    el("clearTokenBtn").onclick = () => {
+      localStorage.removeItem(TOKEN_STORAGE_KEY);
+      el("tokenInput").value = "";
+      showToast("已清除本機 Token");
+    };
+
+    el("skinVariantSelect").onchange = () => {
+      if (selectedFile) {
+        const img = new Image();
+        img.onload = () => drawSkinFront(el("uploadPreviewCanvas"), img, el("skinVariantSelect").value);
+        img.src = URL.createObjectURL(selectedFile);
+      }
+    };
+
+    el("fileInput").onchange = async (e) => {
+      const file = e.target.files?.[0];
+      selectedFile = null;
+      selectedFileBytes = null;
+      el("uploadPreviewCanvas").classList.add("hidden");
+      if (!file) {
+        el("fileInfo").textContent = "請選擇標準 64×64 或 64×32 的 Minecraft Skin PNG 檔案。";
+        return;
+      }
+      if (file.type !== "image/png" && !file.name.toLowerCase().endsWith(".png")) {
+        el("fileInfo").textContent = "格式錯誤：只支援 PNG 檔案。";
+        return;
+      }
+      const bytes = await file.arrayBuffer();
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        if (!((img.width === 64 && img.height === 64) || (img.width === 64 && img.height === 32))) {
+          el("fileInfo").textContent = `尺寸不符（目前 ${img.width}×${img.height}），請使用 64×64 或 64×32 的 Skin PNG。`;
+          return;
+        }
+        selectedFile = file;
+        selectedFileBytes = bytes;
+        el("fileInfo").textContent = `已載入：${file.name}（${img.width}×${img.height}，${Math.ceil(file.size / 1024)} KB）`;
+        if (!el("skinNameInput").value.trim()) {
+          el("skinNameInput").value = file.name.replace(/\.png$/i, "").slice(0, 32);
+        }
+        const canvas = el("uploadPreviewCanvas");
+        canvas.classList.remove("hidden");
+        drawSkinFront(canvas, img, el("skinVariantSelect").value);
+      };
+      img.onerror = () => {
+        el("fileInfo").textContent = "無法解析此圖片檔案。";
+      };
+      img.src = url;
+    };
+
+    const savedToken = localStorage.getItem(TOKEN_STORAGE_KEY);
+    if (savedToken) el("tokenInput").value = savedToken;
+
+    loadCatalog();
+  </script>
+</body>
+</html>
