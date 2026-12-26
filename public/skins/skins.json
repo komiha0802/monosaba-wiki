@@ -2,6 +2,6 @@
   "repo": "komiha0802/monosaba-wiki",
   "branch": "main",
   "baseUrl": "https://komiha0802.github.io/monosaba-wiki/skins/",
-  "workerUrl": "",
+  "workerUrl": "https://quickskin-upload.lu22484040.workers.dev",
   "skins": []
 }
