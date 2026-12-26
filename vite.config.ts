@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/monosaba-wiki/',
   plugins: [
     tailwindcss(),
     react(),
