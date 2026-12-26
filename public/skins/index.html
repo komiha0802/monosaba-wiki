@@ -568,11 +568,13 @@
     function updateAuthUI() {
       const workerUrl = (catalog.workerUrl || "").trim();
       if (workerUrl) {
-        el("uploadPanelTitle").textContent = "公開上傳 Skin（免填 GitHub Token）";
-        el("authFieldLabel").textContent = "上傳暗號（若服主未設定則留空）";
-        el("tokenInput").placeholder = "選填：伺服器上傳暗號";
+        el("uploadPanelTitle").textContent = "公開上傳 Skin（免填 Token / 免暗號）";
+        el("authField").classList.add("hidden");
+        el("clearTokenBtn").classList.add("hidden");
       } else {
         el("uploadPanelTitle").textContent = "直接上傳至 GitHub（填入 Worker 網址後可開放所有人上傳）";
+        el("authField").classList.remove("hidden");
+        el("clearTokenBtn").classList.remove("hidden");
         el("authFieldLabel").textContent = "GitHub Fine-grained Token（僅存於本機瀏覽器）";
         el("tokenInput").placeholder = "github_pat_...（需 Contents: Read and write）";
       }
