@@ -5,6 +5,12 @@
   "workerUrl": "https://quickskin-upload.lu22484040.workers.dev",
   "skins": [
     {
+      "name": "char",
+      "file": "char.png",
+      "variant": "slim",
+      "uploadedAt": "2026-12-27T12:45:36.259Z"
+    },
+    {
       "name": "2024_02_24_monokuma-danganronpa-",
       "file": "2024_02_24_monokuma-danganronpa-.png",
       "variant": "slim",
