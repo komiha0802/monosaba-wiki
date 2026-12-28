@@ -187,6 +187,23 @@ export default function DlcModPage() {
           <ol style={{ margin: "0 0 16px", paddingLeft: 20, fontSize: 14, lineHeight: 1.85, opacity: 0.94 }}>
             <li>打开 <strong>Prism Launcher</strong> → 点选 <strong>Add Instance（新增实例）→ Import from zip</strong>，选择下载好的 <code>Manosaba25MOD-Full.zip</code>。</li>
             <li>直接点击 <strong>Launch（启动）</strong>！首次启动会自动下载最新版 <code>manosabaplus-client</code> 并进入游戏，之后每次更新也都会自动同步。</li>
+            <li>
+              <strong>首次进游戏请手动启用材质包</strong>：进入 <strong>选项 → 资源包</strong>，按以下顺序（从上到下）全部移到右侧「已选」并点完成：
+              <code>MFP-JH-1424J.zip</code> → <code>Manosaba25.zip</code> → <code>FA+Player-vJE.zip</code> → <code>FA+Player-v1.0.zip</code>。
+              <div style={{ marginTop: 10 }}>
+                <img
+                  src={`${import.meta.env.BASE_URL}images/resourcepacks-order.jpg`}
+                  alt="资源包启用顺序参考"
+                  style={{
+                    maxWidth: "100%",
+                    width: 620,
+                    borderRadius: 6,
+                    border: "1px solid rgba(255,255,255,0.16)",
+                    display: "block",
+                  }}
+                />
+              </div>
+            </li>
           </ol>
 
           <div className="mono" style={{ fontSize: 11.5, opacity: 0.72, marginBottom: 10 }}>
