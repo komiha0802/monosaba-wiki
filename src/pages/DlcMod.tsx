@@ -1,3 +1,9 @@
+import { useState } from "react";
+
+const PACKWIZ_URL = "https://komiha0802.github.io/manosaba-modpack/pack.toml";
+const PRELAUNCH_CMD = `"$INST_JAVA" -jar packwiz-installer-bootstrap.jar ${PACKWIZ_URL}`;
+const TEMPLATE_ZIP_URL = "https://komiha0802.github.io/manosaba-modpack/downloads/Manosaba25MOD-Prism-Template.zip";
+
 const DLC_ITEMS = [
   {
     name: "拍立得相机",
@@ -78,7 +84,7 @@ const DLC_MAGICS = [
         kind: "解放术",
         title: "千面变身",
         cost: "150s CD · 70 MP · 魔女化 ≥ 70",
-        desc: "右键打开头颅菜单选择曾标记过的玩家（标注存活/已死亡）。点击变身 60 秒：通过 PlayerProfile 同步对方 Skin 并联动 SimpleNicks 更改昵称，同时完整 100% 复制其通常 + 联携技。蹲下 + Q、时间到或死亡自动还原。",
+        desc: "右键打开头颅菜单选择曾标记过的玩家（标注存活/已死亡）。点击变身 60 秒：仅通过客户端 3D 渲染层同步对方皮肤外观（TAB 计分栏与 chat_heads 头像保持原样），同时完整 100% 复制其通常 + 联携技。蹲下 + Q、时间到或死亡自动还原。",
       },
     ],
   },
@@ -88,24 +94,180 @@ const DLC_COMMANDS = [
   { cmd: "/manosabaplus status", desc: "查看已连接客户端数量、阶段与案件编号" },
   { cmd: "/manosabaplus givecamera [玩家]", desc: "发放「拍立得相机」" },
   { cmd: "/manosabaplus givebottle [玩家]", desc: "发放「炙烧药瓶」" },
-  { cmd: "/manosabaplus setmagic <玩家> <17|18|clear>", desc: "赋予或清除扩展职业（17=洗脑者 / 18=拟形者）" },
+  { cmd: "/manosabaplus setmagic <玩家> <1~18|10000|10001|clear>", desc: "赋予或清除任意职业（1~16 原版 / 17=洗脑者 / 18=拟形者）" },
   { cmd: "/manosabaplus skinlock [on|off]", desc: "开关对局中（gaming=1）禁用手动 /skin 与 /nick（默认 on）" },
   { cmd: "/manosabaplus cue <event>", desc: "测试推送演出事件与音效" },
 ];
 
 export default function DlcModPage() {
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  const handleCopy = (key: string, text: string) => {
+    const done = () => {
+      setCopiedKey(key);
+      window.setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(done);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+  };
+
   return (
     <div className="wiki-page dlc-page">
       <header className="page-head">
         <div className="eyebrow mono">DLC · MANOSABAMOD · ADDON ARCHIVE</div>
         <h1 className="page-title serif">monosabaMod 扩展内容</h1>
         <p className="page-lead">
-          非侵入式桥接《魔法少女的悖演重构》原地图包（不修改原数据包）。收录新增调查/整活道具、扩展魔法职业与对局联动规则。
+          非侵入式桥接《魔法少女的悖演重构》原地图包（不修改原数据包）。收录客户端自动更新安装教学、新增调查/整活道具、扩展魔法职业与对局联动规则。
         </p>
         <div className="mono" style={{ fontSize: 12, opacity: 0.78, marginTop: 8 }}>
-          当前版本：manosabaplus-paper 0.5.0 · manosabaplus-bot 0.3.1 · manosabaplus-client 0.13.1
+          当前版本：manosabaplus-paper 0.5.9 · manosabaplus-bot 0.3.2 · manosabaplus-client 0.13.7
         </div>
       </header>
+
+      <section style={{ marginBottom: 32 }}>
+        <h2 className="serif" style={{ fontSize: 20, marginBottom: 14 }}>⇩ 客户端安装与自动更新（Prism + Packwiz）</h2>
+        <div
+          style={{
+            border: "1px solid rgba(255,255,255,0.12)",
+            borderTop: "3px solid #b84457",
+            background: "rgba(255,255,255,0.03)",
+            padding: 20,
+            borderRadius: 6,
+          }}
+        >
+          <p style={{ margin: "0 0 14px", fontSize: 13.5, lineHeight: 1.7, opacity: 0.9 }}>
+            只需在首次安装时导入一次 Prism Launcher 实例，之后每次点击「启动游戏」都会在 1～2 秒内自动比对并同步最新版的{" "}
+            <code>manosabaplus-client</code>，无需手动覆盖 jar。
+          </p>
+
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 18 }}>
+            <a
+              href={TEMPLATE_ZIP_URL}
+              style={{
+                display: "inline-block",
+                padding: "8px 14px",
+                borderRadius: 5,
+                background: "#b84457",
+                color: "#fff",
+                fontSize: 13,
+                fontWeight: 600,
+                textDecoration: "none",
+              }}
+            >
+              下载 Prism 实例范本 (.zip)
+            </a>
+            <a
+              href="https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-block",
+                padding: "8px 14px",
+                borderRadius: 5,
+                border: "1px solid rgba(255,255,255,0.2)",
+                background: "rgba(255,255,255,0.05)",
+                color: "inherit",
+                fontSize: 13,
+                textDecoration: "none",
+              }}
+            >
+              下载 packwiz-installer-bootstrap.jar
+            </a>
+            <a
+              href="https://prismlauncher.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-block",
+                padding: "8px 14px",
+                borderRadius: 5,
+                border: "1px solid rgba(255,255,255,0.14)",
+                color: "inherit",
+                opacity: 0.85,
+                fontSize: 13,
+                textDecoration: "none",
+              }}
+            >
+              Prism Launcher 官网
+            </a>
+          </div>
+
+          <div style={{ display: "grid", gap: 10, marginBottom: 18 }}>
+            <div>
+              <div className="mono" style={{ fontSize: 11.5, opacity: 0.72, marginBottom: 4 }}>Packwiz 清单网址（pack.toml）</div>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                <code style={{ flex: 1, minWidth: 220, padding: "7px 10px", background: "rgba(0,0,0,0.3)", borderRadius: 4, fontSize: 12, overflowX: "auto" }}>
+                  {PACKWIZ_URL}
+                </code>
+                <button
+                  type="button"
+                  onClick={() => handleCopy("url", PACKWIZ_URL)}
+                  style={{
+                    padding: "6px 12px",
+                    borderRadius: 4,
+                    border: "1px solid rgba(255,255,255,0.18)",
+                    background: "rgba(255,255,255,0.06)",
+                    color: "inherit",
+                    cursor: "pointer",
+                    fontSize: 12,
+                  }}
+                >
+                  {copiedKey === "url" ? "已复制" : "复制"}
+                </button>
+              </div>
+            </div>
+            <div>
+              <div className="mono" style={{ fontSize: 11.5, opacity: 0.72, marginBottom: 4 }}>Prism 启动前指令（Pre-launch command）</div>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                <code style={{ flex: 1, minWidth: 220, padding: "7px 10px", background: "rgba(0,0,0,0.3)", borderRadius: 4, fontSize: 12, overflowX: "auto" }}>
+                  {PRELAUNCH_CMD}
+                </code>
+                <button
+                  type="button"
+                  onClick={() => handleCopy("cmd", PRELAUNCH_CMD)}
+                  style={{
+                    padding: "6px 12px",
+                    borderRadius: 4,
+                    border: "1px solid rgba(255,255,255,0.18)",
+                    background: "rgba(255,255,255,0.06)",
+                    color: "inherit",
+                    cursor: "pointer",
+                    fontSize: 12,
+                  }}
+                >
+                  {copiedKey === "cmd" ? "已复制" : "复制"}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <ol style={{ margin: 0, paddingLeft: 20, fontSize: 13.5, lineHeight: 1.75, opacity: 0.9 }}>
+            <li>安装 <strong>Prism Launcher</strong> 与 <strong>Java 21</strong>，登入正版 Minecraft 账号。</li>
+            <li>点选 <strong>Add Instance（新增实例）→ Import from zip</strong>，导入上方的 <code>Manosaba25MOD-Prism-Template.zip</code>（已预设 MC <code>1.21.10</code>、Fabric <code>0.18.1</code> 与启动前指令）。</li>
+            <li>右键实例 → <strong>Folder（打开文件夹）</strong> → 进入 <code>minecraft/</code>，补齐：
+              <ul style={{ margin: "4px 0 6px", paddingLeft: 18, fontSize: 13, opacity: 0.88 }}>
+                <li><code>packwiz-installer-bootstrap.jar</code> 放在 <code>minecraft/</code> 根目录。</li>
+                <li><code>mods/</code> 放入基础依赖模组（Fabric API、Simple Voice Chat、chat_heads 等，不必手动放 <code>manosabaplus-client</code>）。</li>
+                <li><code>manosabaplus_assets/</code> 放入一次性原作音画与图鉴资源包（约 332 MB，漏放则无 BGM 与图鉴图片）。</li>
+              </ul>
+            </li>
+            <li>直接点击 <strong>Launch（启动）</strong>，此后每次启动都会自动同步最新版本！进服后按 <code>O</code> 开图鉴终端，按 <code>G</code> 切换右侧技能卡。</li>
+          </ol>
+
+          <p style={{ margin: "12px 0 0", fontSize: 12.5, opacity: 0.72 }}>
+            已有实例不想重装？只需把 <code>packwiz-installer-bootstrap.jar</code> 放进 <code>minecraft/</code>，并在实例 <strong>Edit → Settings → Custom Commands → Pre-launch command</strong> 贴上上方指令即可。
+          </p>
+        </div>
+      </section>
 
       <section style={{ marginBottom: 32 }}>
         <h2 className="serif" style={{ fontSize: 20, marginBottom: 14 }}>◈ 新增道具</h2>
