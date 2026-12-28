@@ -65,6 +65,6 @@ export function typeLabel(t: string) {
 }
 
 export function pageLabel(p: string) {
-  const labels: Record<string, string> = { home:"首页", items:"道具大全", recipes:"合成配方", magics:"魔法总表", talents:"天赋档案", chars:"饰品图鉴", tasks:"任务档案", systems:"伤害机制", rules:"规则与阵营", tutorial:"典狱长旁白" };
+  const labels: Record<string, string> = { home:"首页", items:"道具大全", recipes:"合成配方", magics:"魔法总表", talents:"天赋档案", chars:"饰品图鉴", tasks:"任务档案", systems:"伤害机制", rules:"规则与阵营", tutorial:"典狱长旁白", dlc:"DLC · monosabaMod" };
   return labels[p] || "";
 }

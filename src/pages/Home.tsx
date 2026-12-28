@@ -218,6 +218,7 @@ function HomeMenu({ wikiData, navigate, preloadPage }: {
     { id: "systems",  t: "伤害机制",   sub: "DAMAGE SYSTEM",      n: `${count("damage")} 类`,    glyph: "⌁", idx: "VII"  },
     { id: "rules",    t: "规则与阵营", sub: "THE ORDER",          n: "三方审判",                      glyph: "✚", idx: "VIII" },
     { id: "tutorial", t: "典狱长旁白", sub: "WARDEN'S BRIEFING", n: `${count("tutorials")} 套`, glyph: "✎", idx: "IX"   },
+    { id: "dlc",      t: "DLC · monosabaMod", sub: "MOD ADDON · EXPANSION", n: "2 道具 · 2 职业", glyph: "❖", idx: "X" },
   ];
 
   return (

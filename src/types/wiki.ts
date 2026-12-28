@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-export type PageId = "home" | "items" | "recipes" | "magics" | "talents" | "chars" | "tasks" | "systems" | "rules" | "tutorial";
+export type PageId = "home" | "items" | "recipes" | "magics" | "talents" | "chars" | "tasks" | "systems" | "rules" | "tutorial" | "dlc";
 export type Navigate = (page: PageId, focus?: string | null) => void;
 export type StyleWithVariables = CSSProperties & Record<`--${string}`, string | number>;
 

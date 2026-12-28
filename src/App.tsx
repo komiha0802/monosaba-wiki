@@ -19,6 +19,7 @@ const loadRulesPage = () => import("./pages/Rules");
 const loadTutorialPage = () => import("./pages/Tutorial");
 const loadTalentsPage = () => import("./pages/Talents");
 const loadSystemsPage = () => import("./pages/Systems");
+const loadDlcModPage = () => import("./pages/DlcMod");
 const loadSearchPalette = () => import("./components/SearchPalette");
 
 const ItemsPage = lazy(loadItemsPage);
@@ -30,10 +31,11 @@ const RulesPage = lazy(loadRulesPage);
 const TutorialPage = lazy(loadTutorialPage);
 const TalentsPage = lazy(loadTalentsPage);
 const SystemsPage = lazy(loadSystemsPage);
+const DlcModPage = lazy(loadDlcModPage);
 const SearchPalette = lazy(loadSearchPalette);
 const TweaksPanel = lazy(() => import("./components/TweaksPanel"));
 
-const PAGE_IDS = new Set<PageId>(["home", "items", "recipes", "magics", "talents", "chars", "tasks", "systems", "rules", "tutorial"]);
+const PAGE_IDS = new Set<PageId>(["home", "items", "recipes", "magics", "talents", "chars", "tasks", "systems", "rules", "tutorial", "dlc"]);
 const PAGE_DATASETS: Record<PageId, readonly WikiDatasetName[]> = {
   home: [],
   items: ["items", "recipes", "enchantments"],
@@ -45,6 +47,7 @@ const PAGE_DATASETS: Record<PageId, readonly WikiDatasetName[]> = {
   systems: ["damage"],
   rules: [],
   tutorial: ["tutorials"],
+  dlc: [],
 };
 const SEARCH_DATASETS: readonly WikiDatasetName[] = ["items", "recipes", "enchantments", "magics", "tasks", "talents", "damage"];
 const PAGE_MODULE_PRELOADERS: Partial<Record<PageId, () => Promise<unknown>>> = {
@@ -57,6 +60,7 @@ const PAGE_MODULE_PRELOADERS: Partial<Record<PageId, () => Promise<unknown>>> = 
   systems: loadSystemsPage,
   rules: loadRulesPage,
   tutorial: loadTutorialPage,
+  dlc: loadDlcModPage,
 };
 
 interface RouteState {
@@ -228,6 +232,7 @@ export default function App() {
     { id: "systems", label: "伤害机制", count: datasetCount(wikiData, "damage") },
     { id: "rules", label: "规则与阵营", count: "" },
     { id: "tutorial", label: "典狱长旁白", count: "" },
+    { id: "dlc", label: "DLC monosabaMod", count: 4 },
   ];
 
   const globalLayer = (
@@ -304,6 +309,7 @@ export default function App() {
                   {page === "systems" && <SystemsPage damage={wikiData.damage} focus={focus}/>}
                   {page === "rules" && <RulesPage route={route}/>}
                   {page === "tutorial" && <TutorialPage tutorials={wikiData.tutorials} focus={focus}/>}
+                  {page === "dlc" && <DlcModPage/>}
                 </Suspense>
               )
               : <PageMessage title="本卷载入中……"/>}
