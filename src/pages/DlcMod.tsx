@@ -7,14 +7,15 @@ const FULL_ZIP_URL = "https://github.com/komiha0802/manosaba-modpack/releases/la
 const DLC_ITEMS = [
   {
     name: "拍立得相机",
-    tag: "调查道具 · 证物生成",
+    tag: "调查道具 · 证物生成 · 补给箱可刷出",
     color: "#38bdf8",
-    acquire: "/manosabaplus givecamera [玩家]",
+    acquire: "补给箱随机刷出（每局最多 2 台，20% 概率），或 /manosabaplus givecamera [玩家]",
     summary: "右键拍摄视野内（距离 ≤ 24m、有视线判定不穿墙）的其他玩家，自动记录时间点、房间、坐标与目击名单。",
     details: [
+      "最多可拍摄 2 张后损坏；损坏的拍立得丢在地上可变为可调查证物收集。",
       "拍摄后同时推送至客户端 O → 证物(N) 并播放快门音效与闪光灯特效。",
-      "同步生成带 custom_data:{clue:1b} 的实体纸张证物，可直接放入背包线索槽并在庭审出示。",
-      "冷却时间 3 秒，防止连拍刷屏。",
+      "同步生成带 custom_data:{clue:1b} 的实体纸张证物，可直接放入背包线索槽并在庭审出示（支持原版悬浮预览，冷却 0.2 秒）。",
+      "快门冷却时间 3 秒，防止连拍刷屏。",
     ],
   },
   {
@@ -24,7 +25,7 @@ const DLC_ITEMS = [
     acquire: "手持「瓶子」对点燃的营火 / 灵魂营火 / 熔炉 / 高炉 / 烟熏炉右键烤制，或 /manosabaplus givebottle [玩家]",
     summary: "还原原作 1-4 名场面错误选项「炙りビン（炙烧药瓶）」。",
     details: [
-      "带 custom_data:{clue:1b}，可直接放入线索槽在庭审时作为证物出示。",
+      "带 custom_data:{clue:1b}，可直接放入线索槽在庭审时作为证物出示，鼠标悬浮可查看完整叙述与吐槽（冷却 0.2 秒）。",
       "支持长按饮用整活：最多扣 2 点血（不致死，至少留半颗心）+ 着火 2 秒 + 反胃 3 秒，并全服吐槽。",
       "烤制时播放火焰烟雾粒子与嘶嘶音效，带 1 秒防连点冷却。",
     ],
@@ -35,44 +36,44 @@ const DLC_MAGICS = [
   {
     id: "#17",
     name: "洗脑者",
-    char: "夏目安安",
+    char: "扩展职业 · 等权重随机池 (1/17)",
     color: "#c084fc",
     command: "/manosabaplus setmagic <玩家> 17",
-    specialty: "控制 / 庭审 · 脑内语音连线",
+    specialty: "控制 / 暗中暗示 · 脑内语音连线",
     skills: [
       {
         kind: "通常术",
         title: "笔谈 · 凝视",
         cost: "15s CD · 15 MP · 12m",
-        desc: "右键锁定视野内一名玩家，使其定身并强制注视你 2.5 秒。",
+        desc: "右键定身视野内一名玩家并附加轻微暗视与反胃（不强制转头），同时暗中叠加 +1 层「暗示」（刷新至 60 秒）。目标可通过中央 Subtitle QTE 命中 2 次提前挣脱（满 3 层暗示不可挣脱）。",
       },
       {
         kind: "联携术",
         title: "暗示 / 牵引（双模式）",
         cost: "35s CD · 30 MP · 12m",
-        desc: "右键：挂上 45 秒「暗示」标记（对其放解放术时操控延长至 12 秒）。蹲下右键：强制目标朝你行走 3 秒。",
+        desc: "右键：暗中叠加「暗示」（+1 层，上限 3 层，60 秒，每次叠层刷新）；目标无任何提示，音效与头顶粒子仅施法者本人可见/可听。满 3 层时通常术不可挣脱；对其放解放术时延长至 12 秒并禁用挣脱。蹲下右键：强制目标朝你行走 3 秒。",
       },
       {
         kind: "解放术",
         title: "绝对服从",
         cost: "120s CD · 70 MP · 魔女化 ≥ 70",
-        desc: "接管操控目标真人玩家 8 秒（有暗示标记 12 秒）。目标失明定身；操控期间完全放开操作（移动/跳楼/攻击/丢物/切槽，禁指令），并自动建立双人 Simple Voice Chat 临时隔离语音群组。原地代理躯体受击会中断操控并回传伤害；蹲下 + Q 可提前解除。",
+        desc: "接管操控目标真人玩家 8 秒（有暗示标记 12 秒且禁用挣脱 QTE），目标以旁观者视角随身目击被操控画面。原地生成真实皮肤人体模型分身（仅显示纯玩家名，可承受 3 次攻击打断操控并回传伤害），解除后 2.5 秒无缝保留目标皮肤伪装避免闪回默认皮肤，并建立双人 Simple Voice Chat 脑内语音群组。中央 Subtitle QTE 稳定防闪烁；蹲下 + Q 可提前解除。",
       },
     ],
   },
   {
     id: "#18",
     name: "拟形者",
-    char: "原创",
+    char: "原创 · 等权重随机池 (1/17)",
     color: "#38bdf8",
     command: "/manosabaplus setmagic <玩家> 18",
-    specialty: "伪装 / 模仿 · Skin 与昵称联动",
+    specialty: "伪装 / 模仿 · 解放技免耗魔复制",
     skills: [
       {
         kind: "通常术",
         title: "空镜",
         cost: "需先标记目标",
-        desc: "未标记前无法直接使用，经由联携术或解放术后自动替换为目标的通常技。",
+        desc: "未标记前无法直接使用，经由联携术或解放术后自动替换为目标的通常技；他人视角手持技能物品显示为原版「?」问号图标。",
       },
       {
         kind: "联携术",
@@ -84,19 +85,21 @@ const DLC_MAGICS = [
         kind: "解放术",
         title: "千面变身",
         cost: "150s CD · 70 MP · 魔女化 ≥ 70",
-        desc: "右键打开头颅菜单选择曾标记过的玩家（标注存活/已死亡）。点击变身 60 秒：仅通过客户端 3D 渲染层同步对方皮肤外观（TAB 计分栏与 chat_heads 头像保持原样），同时完整 100% 复制其通常 + 联携技。蹲下 + Q、时间到或死亡自动还原。",
+        desc: "右键打开头颅菜单选择曾标记过的玩家（标注存活/已死亡）。点击变身 60 秒：通过客户端 3D 渲染层同步对方皮肤外观（进服与开局预下载贴图，首帧即切换，TAB 与 chat_heads 头像保持原样），同时 100% 完整复制其通常 + 联携 + 解放技（免耗魔）。蹲下 + Q、时间到或死亡自动还原（结束拟形不会误断洗脑操控）。",
       },
     ],
   },
 ];
 
 const DLC_COMMANDS = [
-  { cmd: "/manosabaplus status", desc: "查看已连接客户端数量、阶段与案件编号" },
+  { cmd: "/manosabaplus status", desc: "查看已连接客户端数量、阶段、案件编号与补给拍立得刷出数（X/2）" },
   { cmd: "/manosabaplus givecamera [玩家]", desc: "发放「拍立得相机」" },
   { cmd: "/manosabaplus givebottle [玩家]", desc: "发放「炙烧药瓶」" },
   { cmd: "/manosabaplus setmagic <玩家> <1~18|10000|10001|clear>", desc: "赋予或清除任意职业（1~16 原版 / 17=洗脑者 / 18=拟形者）" },
   { cmd: "/manosabaplus skinlock [on|off]", desc: "开关对局中（gaming=1）禁用手动 /skin 与 /nick（默认 on）" },
   { cmd: "/manosabaplus cue <event>", desc: "测试推送演出事件与音效" },
+  { cmd: "/scoreboard players set @s witchProg <0~100>", desc: "调整魔女化进度（≥ 70 解锁解放术）" },
+  { cmd: "/scoreboard players add @s MP 100", desc: "增加魔力值（测试用）" },
 ];
 
 export default function DlcModPage() {
@@ -129,7 +132,7 @@ export default function DlcModPage() {
           非侵入式桥接《魔法少女的悖演重构》原地图包（不修改原数据包）。收录客户端自动更新安装教学、新增调查/整活道具、扩展魔法职业与对局联动规则。
         </p>
         <div className="mono" style={{ fontSize: 12, opacity: 0.78, marginTop: 8 }}>
-          当前版本：manosabaplus-paper 0.5.9 · manosabaplus-bot 0.3.2 · manosabaplus-client 0.13.7
+          当前版本：manosabaplus-paper 0.5.42 · manosabaplus-bot 0.3.2 · manosabaplus-client 0.13.22
         </div>
       </header>
 
@@ -348,10 +351,15 @@ export default function DlcModPage() {
             marginBottom: 16,
           }}
         >
-          <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.7, opacity: 0.9 }}>
+          <p style={{ margin: "0 0 8px", fontSize: 13.5, lineHeight: 1.7, opacity: 0.9 }}>
             对局进行中（<code>gaming = 1</code>）默认禁止所有玩家手动使用 <code>/skin</code> 与 <code>/nick</code> 指令，
-            仅保留控制台与扩展职业（<code>#18 拟形者</code>）内部调用，防止破坏推理伪装机制。
+            且已关闭 <code>Shift + F</code> 快捷换肤轮盘，仅保留控制台与扩展职业（<code>#18 拟形者</code>）内部调用，防止破坏推理伪装机制。
           </p>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.7, opacity: 0.86 }}>
+            <li><strong>随机职业混池</strong>：<code>#17 洗脑者</code> 与 <code>#18 拟形者</code> 已加入开局等权重随机池（各 1/17 概率，每局各最多 1 名）。</li>
+            <li><strong>魔女图鉴终端（O）</strong>：自适应所有界面缩放比例；<code>设置</code> 分为音效 / 界面与显示 / 个性化与工具；管理员 <code>假人 → 调试工具</code> 支持快捷传送、选择玩家调试 <code>MP</code> 与 <code>witchProg</code>。</li>
+            <li><strong>BGM 与反驳语音</strong>：BGM 仅限「演出横幅 · 音效 · BGM 快速测试」界面内试听，离开即自动停止（不与原版阶段音乐冲突）；反驳语音改为独占播放发起反驳者自己的设定，不再叠播。</li>
+          </ul>
         </div>
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
